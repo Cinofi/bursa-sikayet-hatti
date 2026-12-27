@@ -1,0 +1,16 @@
+# Python & ortam
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log
+.DS_Store
+
+# Gizli değişkenler
+.env
+.env.*
+!.env.example
+
+# Sunucuya özel altyapı (sadece VPS'te oluşturulacak)
+docker-compose.yml
+docker-compose.*.yml

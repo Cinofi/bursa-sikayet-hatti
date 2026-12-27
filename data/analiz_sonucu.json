@@ -1,0 +1,281 @@
+{
+  "toplam": 115,
+  "birim_ozeti": {
+    "su": {
+      "toplam": 19,
+      "dogru": 16,
+      "yanlis": 0,
+      "insana_birakilan": 3
+    },
+    "yol": {
+      "toplam": 20,
+      "dogru": 19,
+      "yanlis": 0,
+      "insana_birakilan": 1
+    },
+    "temizlik": {
+      "toplam": 19,
+      "dogru": 17,
+      "yanlis": 0,
+      "insana_birakilan": 2
+    },
+    "ulasim": {
+      "toplam": 19,
+      "dogru": 16,
+      "yanlis": 0,
+      "insana_birakilan": 3
+    },
+    "park": {
+      "toplam": 19,
+      "dogru": 16,
+      "yanlis": 1,
+      "insana_birakilan": 2
+    },
+    "insana_birak": {
+      "toplam": 19,
+      "dogru": 13,
+      "yanlis": 6,
+      "insana_birakilan": 13
+    }
+  },
+  "tur_ozeti": {
+    "normal": {
+      "toplam": 56,
+      "dogru": 49,
+      "yanlis": 0,
+      "insana_birakilan": 7
+    },
+    "kisa": {
+      "toplam": 20,
+      "dogru": 19,
+      "yanlis": 0,
+      "insana_birakilan": 4
+    },
+    "yazim_hatali": {
+      "toplam": 23,
+      "dogru": 19,
+      "yanlis": 1,
+      "insana_birakilan": 3
+    },
+    "belirsiz": {
+      "toplam": 16,
+      "dogru": 10,
+      "yanlis": 6,
+      "insana_birakilan": 10
+    }
+  },
+  "karisiklik_matrisi": {
+    "su": {
+      "su": 16,
+      "yol": 0,
+      "temizlik": 0,
+      "ulasim": 0,
+      "park": 0,
+      "insana_birak": 3
+    },
+    "yol": {
+      "su": 0,
+      "yol": 19,
+      "temizlik": 0,
+      "ulasim": 0,
+      "park": 0,
+      "insana_birak": 1
+    },
+    "temizlik": {
+      "su": 0,
+      "yol": 0,
+      "temizlik": 17,
+      "ulasim": 0,
+      "park": 0,
+      "insana_birak": 2
+    },
+    "ulasim": {
+      "su": 0,
+      "yol": 0,
+      "temizlik": 0,
+      "ulasim": 16,
+      "park": 0,
+      "insana_birak": 3
+    },
+    "park": {
+      "su": 0,
+      "yol": 1,
+      "temizlik": 0,
+      "ulasim": 0,
+      "park": 16,
+      "insana_birak": 2
+    },
+    "insana_birak": {
+      "su": 1,
+      "yol": 1,
+      "temizlik": 2,
+      "ulasim": 1,
+      "park": 1,
+      "insana_birak": 13
+    }
+  },
+  "hatalar": [
+    {
+      "id": 8,
+      "metin": "su saati bozulmus hep fazla yaziyo",
+      "gercek": "su",
+      "tahmin": "insana_birak",
+      "tur": "yazim_hatali",
+      "guven": 0.61,
+      "neden": "En yüksek iki birimin puanları eşit veya birbirine çok yakın."
+    },
+    {
+      "id": 12,
+      "metin": "sokak çeşmesinin vanası kırılmış boşa akıp duruyor",
+      "gercek": "su",
+      "tahmin": "insana_birak",
+      "tur": "normal",
+      "guven": 0.0,
+      "neden": "Hiçbir birimle eşleşen kelime bulunamadı."
+    },
+    {
+      "id": 19,
+      "metin": "logar tasmis",
+      "gercek": "su",
+      "tahmin": "insana_birak",
+      "tur": "kisa",
+      "guven": 0.73,
+      "neden": "En yüksek iki birimin puanları eşit veya birbirine çok yakın."
+    },
+    {
+      "id": 32,
+      "metin": "yokuş yukarı çıkan ara sokak tamamen bozulmuş yamalanmalı",
+      "gercek": "yol",
+      "tahmin": "insana_birak",
+      "tur": "normal",
+      "guven": 0.0,
+      "neden": "Hiçbir birimle eşleşen kelime bulunamadı."
+    },
+    {
+      "id": 43,
+      "metin": "pazar kurulduktan sonra cadde yıkanmadı çok pis kaldı",
+      "gercek": "temizlik",
+      "tahmin": "insana_birak",
+      "tur": "normal",
+      "guven": 0.63,
+      "neden": "En yüksek iki birimin puanları eşit veya birbirine çok yakın."
+    },
+    {
+      "id": 58,
+      "metin": "kaldırım kenarında kırık cam şişeler var süpürülmesi gerek",
+      "gercek": "temizlik",
+      "tahmin": "insana_birak",
+      "tur": "normal",
+      "guven": 0.59,
+      "neden": "En yüksek iki birimin puanları eşit veya birbirine çok yakın."
+    },
+    {
+      "id": 62,
+      "metin": "duragin cami kirilmis yagmurda islaniyoz",
+      "gercek": "ulasim",
+      "tahmin": "insana_birak",
+      "tur": "yazim_hatali",
+      "guven": 0.0,
+      "neden": "Hiçbir birimle eşleşen kelime bulunamadı."
+    },
+    {
+      "id": 70,
+      "metin": "otobüsteki engelli rampası açılmadı mağdur olduk",
+      "gercek": "ulasim",
+      "tahmin": "insana_birak",
+      "tur": "normal",
+      "guven": 0.57,
+      "neden": "En yüksek iki birimin puanları eşit veya birbirine çok yakın."
+    },
+    {
+      "id": 72,
+      "metin": "istasyon yürüyen merdiveni bir haftadır çalışmıyor",
+      "gercek": "ulasim",
+      "tahmin": "insana_birak",
+      "tur": "normal",
+      "guven": 0.61,
+      "neden": "En yüksek iki birimin puanları eşit veya birbirine çok yakın."
+    },
+    {
+      "id": 80,
+      "metin": "parktaki banklarin tahtalari kirilmis oturamiyoz",
+      "gercek": "park",
+      "tahmin": "insana_birak",
+      "tur": "yazim_hatali",
+      "guven": 0.0,
+      "neden": "Hiçbir birimle eşleşen kelime bulunamadı."
+    },
+    {
+      "id": 85,
+      "metin": "mahalle parkinda aydinlatma lambalari yanmiyo aksam karanlik",
+      "gercek": "park",
+      "tahmin": "yol",
+      "tur": "yazim_hatali",
+      "guven": 0.68,
+      "neden": "En yüksek skor yol biriminde toplandı."
+    },
+    {
+      "id": 87,
+      "metin": "köpek gezdirme alanının tel çiti yıkılmış tamir edilmeli",
+      "gercek": "park",
+      "tahmin": "insana_birak",
+      "tur": "normal",
+      "guven": 0.0,
+      "neden": "Hiçbir birimle eşleşen kelime bulunamadı."
+    },
+    {
+      "id": 97,
+      "metin": "parkın önündeki yol çöktü su da birikiyor",
+      "gercek": "insana_birak",
+      "tahmin": "yol",
+      "tur": "belirsiz",
+      "guven": 0.65,
+      "neden": "En yüksek skor yol biriminde toplandı."
+    },
+    {
+      "id": 100,
+      "metin": "otobüs durağının arkasındaki parkta çöpler taşmış",
+      "gercek": "insana_birak",
+      "tahmin": "temizlik",
+      "tur": "belirsiz",
+      "guven": 0.67,
+      "neden": "En yüksek skor temizlik biriminde toplandı."
+    },
+    {
+      "id": 106,
+      "metin": "dün yazdım hala kimse dönüş yapmadı",
+      "gercek": "insana_birak",
+      "tahmin": "temizlik",
+      "tur": "belirsiz",
+      "guven": 0.81,
+      "neden": "En yüksek skor temizlik biriminde toplandı."
+    },
+    {
+      "id": 109,
+      "metin": "ekmek büfesi sabah saat kaçta açılıyor",
+      "gercek": "insana_birak",
+      "tahmin": "ulasim",
+      "tur": "belirsiz",
+      "guven": 0.83,
+      "neden": "En yüksek skor ulasim biriminde toplandı."
+    },
+    {
+      "id": 110,
+      "metin": "kültür merkezi kurs kayıtları başladı mı",
+      "gercek": "insana_birak",
+      "tahmin": "park",
+      "tur": "belirsiz",
+      "guven": 0.81,
+      "neden": "En yüksek skor park biriminde toplandı."
+    },
+    {
+      "id": 112,
+      "metin": "su kesintisi yüzünden parktaki çeşme de çalışmıyor",
+      "gercek": "insana_birak",
+      "tahmin": "su",
+      "tur": "belirsiz",
+      "guven": 0.88,
+      "neden": "En yüksek skor su biriminde toplandı."
+    }
+  ]
+}

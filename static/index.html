@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#e9e2d4" />
+  <title>Bursa Belediyesi Akıllı Şikâyet Yönlendirme Sistemi</title>
+  <meta name="description" content="Yazılı vatandaş şikâyetlerini ilgili belediye birimine yönlendiren ve emin olamadıklarını çağrı merkezi görevlisine bırakan yönlendirme arayüzü." />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("bsh-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#siniflandir" aria-label="Bursa Belediyesi Şikâyet Yönlendirme, Sınıflandır sekmesine dön">
+        <span class="brand-seal" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 25V15.5C5 10.8 8.9 7 13.8 7h.4c1.9 0 3.7.7 5.1 2l3.2 3.1c.7.7.3 1.9-.7 1.9h-2.1c-1.4 0-2.5 1.1-2.5 2.5V25" />
+            <path d="M9.2 25V17.2c0-2 1.6-3.6 3.6-3.6s3.6 1.6 3.6 3.6V25" />
+            <path d="M5 25h22" />
+            <path d="M20.5 25v-3.8c0-1.6 1.3-2.9 2.9-2.9H27" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Bursa Belediyesi</span>
+          <span class="brand-sub">Şikâyet Yönlendirme</span>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <button id="apiStatus" class="status-chip is-checking" type="button" aria-label="API bağlantı durumu. Yeniden kontrol etmek için basın." title="API bağlantısını yeniden kontrol et">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="apiStatusLong" class="status-long">Kontrol ediliyor</span>
+          <span id="apiStatusShort" class="status-short">Kontrol</span>
+        </button>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Karanlık temaya geç">
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.6" />
+            <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" />
+          </svg>
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z" />
+          </svg>
+          <span id="themeToggleText">Karanlık</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="container main">
+    <section class="masthead" aria-labelledby="pageTitle">
+      <h1 id="pageTitle">Akıllı Şikâyet Yönlendirme Sistemi</h1>
+      <p class="masthead-lead">Yazılı vatandaş şikâyetlerini saniyeler içinde ilgili belediye birimine yönlendirir. Sistem emin olamadığı, birden fazla birimi ilgilendiren veya kapsam dışı metinleri güvenle çağrı merkezi görevlisine bırakır.</p>
+    </section>
+
+    <div class="folder">
+      <div class="file-tabs" role="tablist" aria-label="Çalışma alanları">
+        <button class="file-tab is-active" id="tab-siniflandir" type="button" role="tab" aria-selected="true" aria-controls="panel-siniflandir" data-tab="siniflandir" tabindex="0">Sınıflandır</button>
+        <button class="file-tab" id="tab-analiz" type="button" role="tab" aria-selected="false" aria-controls="panel-analiz" data-tab="analiz" tabindex="-1">Birim Analizi</button>
+        <button class="file-tab" id="tab-ornekler" type="button" role="tab" aria-selected="false" aria-controls="panel-ornekler" data-tab="ornekler" tabindex="-1">Örnekler<span id="examplesTabCount" class="tab-count" hidden></span></button>
+      </div>
+
+      <div class="sheet">
+        <div id="offlineBanner" class="offline-banner" role="alert" hidden>
+          <div class="offline-copy">
+            <strong>API'ye ulaşılamıyor.</strong>
+            <span>Sınıflandırma ve analiz için model sunucusunun çalışıyor olması gerekir.</span>
+          </div>
+          <button type="button" id="offlineRetryBtn" class="secondary-btn secondary-btn--compact">Tekrar dene</button>
+        </div>
+
+        <!-- 1. SINIFLANDIR -->
+        <section id="panel-siniflandir" class="tab-panel" role="tabpanel" aria-labelledby="tab-siniflandir" tabindex="-1">
+          <div class="quick-block">
+            <div class="block-head">
+              <h2 class="block-title">Sunum örnekleri</h2>
+              <p class="block-hint">Birine dokunun; metin gerçek API ile sınıflandırılır.</p>
+            </div>
+            <div id="quickExamples" class="quick-list" aria-label="Hızlı sunum örnekleri"></div>
+          </div>
+
+          <div class="workspace">
+            <div class="compose">
+              <div class="subhead">
+                <h2 class="sub-title"><label for="complaintInput">Şikâyet metni</label></h2>
+                <p class="sub-note">Vatandaşın yazdığı metni olduğu gibi girin.</p>
+              </div>
+              <form id="classifyForm" novalidate>
+                <textarea id="complaintInput" name="metin" rows="5" placeholder="Vatandaşın şikâyetini buraya yazın..." aria-describedby="charCount kvkkNote inputError"></textarea>
+                <p id="inputError" class="field-error" role="alert" hidden></p>
+                <div class="field-meta">
+                  <span id="charCount" class="char-count">0 karakter</span>
+                  <button type="button" id="clearBtn" class="text-btn">Temizle</button>
+                </div>
+                <button type="submit" id="classifyBtn" class="primary-btn">
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span id="classifyBtnText">Şikâyeti sınıflandır</span>
+                </button>
+                <p class="kvkk-note" id="kvkkNote">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+                    <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
+                  </svg>
+                  <span><strong>KVKK uyarısı:</strong> Lütfen şikâyet metnine gerçek ad-soyad, T.C. kimlik numarası, telefon numarası veya açık ev adresi gibi kişisel veriler girmeyiniz.</span>
+                </p>
+              </form>
+            </div>
+
+            <div class="result-col" id="resultCol">
+              <div class="subhead">
+                <h2 class="sub-title">Yönlendirme sonucu</h2>
+                <p class="sub-note">Karar, gerekçesi ve eşleşmeler birlikte gösterilir.</p>
+              </div>
+              <div id="resultRegion" class="result-region"></div>
+              <p id="resultAnnouncement" class="sr-only" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. BİRİM ANALİZİ -->
+        <section id="panel-analiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-analiz" tabindex="-1" hidden>
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Birim bazında hata analizi</h2>
+              <p class="panel-lead">Hangi birimin hangi birimle karıştığını ve hangi zorluk türünde zorlandığını inceleyin.</p>
+            </div>
+            <button type="button" id="refreshAnalysisBtn" class="secondary-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 11a8 8 0 1 0-2.3 6" />
+                <path d="M20 5v6h-6" />
+              </svg>
+              <span>Yenile</span>
+            </button>
+          </div>
+          <div id="analysisRegion" class="panel-region"></div>
+        </section>
+
+        <!-- 3. ÖRNEKLER -->
+        <section id="panel-ornekler" class="tab-panel" role="tabpanel" aria-labelledby="tab-ornekler" tabindex="-1" hidden>
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Örnek şikâyetler</h2>
+              <p class="panel-lead">API'deki etiketli örneklerden birine dokunun; Sınıflandır sekmesinde gerçek modelle çalıştırılsın.</p>
+            </div>
+            <button type="button" id="refreshExamplesBtn" class="secondary-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 11a8 8 0 1 0-2.3 6" />
+                <path d="M20 5v6h-6" />
+              </svg>
+              <span>Yenile</span>
+            </button>
+          </div>
+          <div id="examplesRegion" class="panel-region"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Bursa Belediyesi Şikâyet Hattı</span>
+      <span>Yapay Zekâya Giriş projesi için hazırlanmıştır.</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
