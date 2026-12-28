@@ -157,7 +157,11 @@ class ApiError extends Error {
 function apiCandidates() {
   const list = [];
   if (window.location.protocol === "http:" || window.location.protocol === "https:") list.push("");
-  list.push(API_FALLBACK_BASE);
+  const isLocal =
+    window.location.protocol === "file:" ||
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1";
+  if (isLocal) list.push(API_FALLBACK_BASE);
   return list;
 }
 

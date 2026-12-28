@@ -7,14 +7,7 @@
   <meta name="theme-color" content="#e9e2d4" />
   <title>Bursa Belediyesi Akıllı Şikâyet Yönlendirme Sistemi</title>
   <meta name="description" content="Yazılı vatandaş şikâyetlerini ilgili belediye birimine yönlendiren ve emin olamadıklarını çağrı merkezi görevlisine bırakan yönlendirme arayüzü." />
-  <script>
-    try {
-      var savedTheme = localStorage.getItem("bsh-theme");
-      if (savedTheme === "dark" || savedTheme === "light") {
-        document.documentElement.dataset.theme = savedTheme;
-      }
-    } catch (e) {}
-  </script>
+  <script src="theme-init.js"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -96,7 +89,7 @@
                 <p class="sub-note">Vatandaşın yazdığı metni olduğu gibi girin.</p>
               </div>
               <form id="classifyForm" novalidate>
-                <textarea id="complaintInput" name="metin" rows="5" placeholder="Vatandaşın şikâyetini buraya yazın..." aria-describedby="charCount kvkkNote inputError"></textarea>
+                <textarea id="complaintInput" name="metin" rows="5" maxlength="2000" placeholder="Vatandaşın şikâyetini buraya yazın..." aria-describedby="charCount kvkkNote inputError"></textarea>
                 <p id="inputError" class="field-error" role="alert" hidden></p>
                 <div class="field-meta">
                   <span id="charCount" class="char-count">0 karakter</span>

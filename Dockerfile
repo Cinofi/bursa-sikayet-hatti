@@ -8,10 +8,21 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
+COPY app.py model.py test_hata_analizi.py ./
+COPY data ./data
+COPY static ./static
+
+RUN useradd --system --uid 10001 --create-home appuser \
+    && chmod 644 static/index.html static/app.js static/style.css static/theme-init.js \
+    && chown -R appuser:appuser /app
+
+USER appuser
 
 RUN python test_hata_analizi.py
 
 EXPOSE 5000
 
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "app:app"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/saglik', timeout=3)" || exit 1
+
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--timeout", "20", "--max-requests", "1000", "--max-requests-jitter", "100", "app:app"]
