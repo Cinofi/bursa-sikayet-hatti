@@ -16,7 +16,7 @@ Yazılı vatandaş şikâyetlerini 5 belediye birimine (`su`, `yol`, `temizlik`,
 
 ## Model Özeti ve Hata Analizi
 
-`python test_hata_analizi.py` betiği `data/sikayetler.json` üzerindeki **115 kurgusal şikâyeti** (normal, kısa, yazım hatalı ve belirsiz) test ederek `data/analiz_sonucu.json` çıktısını üretir; aynı doğrulama `Dockerfile` derleme aşamasında da otomatik çalıştırılır.
+`python test_hata_analizi.py` betiği `data/sikayetler.json` üzerindeki **115 kurgusal şikâyeti** (`normal`, `kisa`, `yazim_hatali`, `belirsiz`) test ederek `data/analiz_sonucu.json` çıktısını üretir; aynı doğrulama `Dockerfile` derleme aşamasında da otomatik çalıştırılır.
 
 - **Genel sonuç (115 örnek):** **97** doğru tahmin, **7** yanlış otomatik yönlendirme, **24** insana bırakılan karar *(beklenen etiketi `insana_birak` olan 13 doğru karar her iki sayaçta yer alır)*.
 - **5 ana birim (96 örnek):** **84** doğru, **11** güvenli şekilde insana bırakma, yalnızca **1** yanlış otomatik yönlendirme (`#85`: park aydınlatma şikâyetinin `yol` birimine gitmesi).
@@ -25,8 +25,8 @@ Yazılı vatandaş şikâyetlerini 5 belediye birimine (`su`, `yol`, `temizlik`,
 ## Güvenlik ve KVKK Uyumu
 
 - **Sentetik veri:** Veri setindeki 115 kaydın tamamı kurgusaldır; gerçek vatandaş verisi içermez.
-- **Teknik KVKK koruması:** `/api/siniflandir` ucu 11 haneli T.C. kimlik numarası veya Türkiye cep telefonu numarası tespit ettiğinde `400` ile isteği reddeder, ham metni API yanıtında geri döndürmez ve kullanıcı metinlerini diske/veritabanına kaydetmez.
-- **Kod ve altyapı denetimi:** `bandit` (0 bulgu) ve `pip-audit` (0 bilinen CVE) taramaları tamamlanmış; CORS kısıtlaması, IP bazlı hız sınırlama (`429`), 16 KB / 2000 karakter sınırı, CSP/HSTS güvenlik başlıkları, yerel font sunumu (dış CDN yok) ve non-root Docker kullanıcısı uygulanmıştır. Detaylar: [docs/guvenlik-denetimi.md](docs/guvenlik-denetimi.md).
+- **Teknik KVKK koruması:** `/api/siniflandir` ucu 11 haneli T.C. kimlik numarası veya Türkiye cep telefonu numarası tespit ettiğinde `400` ile isteği reddeder, ham metni API yanıtında geri döndürmez ve kullanıcı metinlerini diske veya veritabanına kaydetmez.
+- **Kod ve altyapı denetimi:** `bandit` (0 bulgu) ve `pip-audit` (0 bilinen CVE) taramaları tamamlanmış; CORS kısıtlaması, IP bazlı hız sınırlama (`429`), 16 KB / 2000 karakter sınırı, CSP/HSTS güvenlik başlıkları, yerel font sunumu (dış CDN yok) ve non-root Docker kullanıcısı uygulanmıştır. Ayrıntılar: [docs/guvenlik-denetimi.md](docs/guvenlik-denetimi.md).
 
 ## API Uç Noktaları
 
@@ -45,3 +45,13 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python test_hata_analizi.py
 python app.py
+```
+
+Uygulama `http://127.0.0.1:5000` adresinden açılır.
+
+## Docker ile Çalıştırma
+
+```bash
+docker build -t bursa-sikayet-hatti .
+docker run -p 5000:5000 bursa-sikayet-hatti
+```
